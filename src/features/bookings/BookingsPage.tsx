@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { bookingsQuery } from "./data/bookingsQuery";
+import { bookingsQuery } from "./data/bookings-queries";
 import { Panel } from "../../ui/Panel";
 import { Link } from "react-router";
 import { deleteBooking } from "./data/bookings-api";
 
-export function Bookingspage() {
+export function BookingsPage() {
   const {
     data: bookings,
     isPending,

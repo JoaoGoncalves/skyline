@@ -6,7 +6,7 @@ import { SubmitButton } from "../../ui/SubmitButton";
 import { bookingSchema, type BookingErrors, type BookingInput } from "./data/booking-schema";
 import {z} from "zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { bookingsQuery } from "./data/bookingsQuery";
+import { bookingsQuery } from "./data/bookings-queries";
 
 type BookingValues = Partial<Record<keyof BookingInput, string>>;  
 

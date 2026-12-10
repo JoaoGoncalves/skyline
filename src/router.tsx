@@ -38,8 +38,8 @@ export const router = createBrowserRouter([
            {
             path: "bookings",
             lazy: async () => {
-              const { Bookingspage } = await import('./features/bookings/Bookingspage');
-              return { Component: Bookingspage };
+              const { BookingsPage } = await import('./features/bookings/BookingsPage');
+              return { Component: BookingsPage };
             },
            },
           { path: "*", Component: NotFoundPage },
