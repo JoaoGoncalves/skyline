@@ -799,6 +799,24 @@
       "seats": 1,
       "flightClass": "business",
       "createdAt": "2026-11-21T18:40:00.000Z"
+    },
+    {
+      "flightId": 9,
+      "passenger": "maria",
+      "email": "joao@joaogoncalves.net",
+      "seats": 1,
+      "flightClass": "business",
+      "createdAt": "2026-12-10T20:42:02.778Z",
+      "id": 3
+    },
+    {
+      "flightId": 8,
+      "passenger": "joao",
+      "email": "joao@joaogoncalves.net",
+      "seats": 1,
+      "flightClass": "economy",
+      "createdAt": "2026-12-10T20:52:40.892Z",
+      "id": 5
     }
   ]
 }

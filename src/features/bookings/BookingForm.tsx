@@ -5,6 +5,8 @@ import { BookingList } from "./BookingList";
 import { SubmitButton } from "../../ui/SubmitButton";
 import { bookingSchema, type BookingErrors, type BookingInput } from "./data/booking-schema";
 import {z} from "zod";
+import { useQueryClient } from "@tanstack/react-query";
+import { bookingsQuery } from "./data/bookingsQuery";
 
 type BookingValues = Partial<Record<keyof BookingInput, string>>;  
 
@@ -28,10 +30,14 @@ export function BookingForm({ flightId, initialBookings }: BookingFormProps) {
     errors: {},
    })
 
+   const queryClient = useQueryClient()
+
    const [optimisticBookings, addOptimisticBooking] = useOptimistic<OptimisticBooking[], OptimisticBooking>(
     state.bookings,
     (current, booking) => [...current , booking]
    )
+
+
 
    async function bookFlight(prev: BookingState, formData: FormData): Promise<BookingState> {
 
@@ -51,6 +57,8 @@ export function BookingForm({ flightId, initialBookings }: BookingFormProps) {
 
     try {
       const booking = await createBooking(newBooking);
+      queryClient.invalidateQueries({ queryKey: bookingsQuery.queryKey });
+      
       return { bookings: [...prev.bookings, booking], error: null, errors: {}};
     } catch {
       return { ...prev, error: 'Could not book this flight. Please try again.', errors: {} , values };

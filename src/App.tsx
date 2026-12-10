@@ -12,6 +12,7 @@ export default function App() {
       <span>flights, simplified</span>
       <nav className='nav'>
         <NavLink to='/flights'>Flights</NavLink>
+        <NavLink to='/bookings'>Bookings</NavLink>
         <NavLink to='/about'>About</NavLink>
       </nav>
     </>
