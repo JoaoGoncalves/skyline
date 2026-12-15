@@ -73,3 +73,14 @@ body { margin: 0; }
 .field [aria-invalid='true'] { border-color: var(--warn); }
 .field-error { margin: 0; color: var(--warn); font-size: 0.8rem; }
 .form-error { grid-column: 1 / -1; margin: 0; color: var(--warn); }
+
+
+.theme-toggle { background: none; border: 1px solid #c9d1b8; color: #c9d1b8; border-radius: 999px; padding: 0.2rem 0.7rem; font: inherit; font-size: 0.85rem; cursor: pointer; }
+:root[data-theme='dark'] { --chip: #23281d; --ink: #e8eedc; --muted: #9aa88a; --surface: #1a1d17; color: var(--ink); background: #0d0f0c; }
+:root[data-theme='dark'] .panel, :root[data-theme='dark'] .modal { background: var(--surface); }
+:root[data-theme='dark'] .field input, :root[data-theme='dark'] .field select { background: var(--surface); color: var(--ink); border-color: #3a4230; }
+:root[data-theme='dark'] .topbar span, :root[data-theme='dark'] .nav a { color: #c9d1b8; }
+
+
+.basket { display: inline-flex; gap: 0.5rem; align-items: baseline; }
+.topbar .basket .link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }

@@ -1,5 +1,7 @@
 import { NavLink, Outlet, useNavigation } from 'react-router';
 import { AppShell } from './ui/AppShell';
+import { ThemeToggle } from './ui/theme/ThemeToggle';
+import { BasketBadge } from './features/basket/BasketBadge';
 
 export default function App() {
 
@@ -15,6 +17,8 @@ export default function App() {
         <NavLink to='/bookings'>Bookings</NavLink>
         <NavLink to='/about'>About</NavLink>
       </nav>
+      <BasketBadge />
+      <ThemeToggle />
     </>
    }>
     <div className={busy ? 'busy' : undefined}>

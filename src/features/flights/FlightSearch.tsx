@@ -2,9 +2,9 @@ import { useEffect, useEffectEvent } from "react";
 import { Panel } from "../../ui/Panel";
 import { FlightList } from "./FlightList";
 import { SearchForm } from "./SearchForm";
-import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { useLoaderData, useSearchParams } from "react-router";
 import { flightsLoader } from "./loaders";
+import { selectSelectedCount, useBasket } from "../basket/basket-store";
 
 type Filter = {from: string, to: string}
 
@@ -12,10 +12,10 @@ export function FlightSearch() {
 
     const {filter, flights} = useLoaderData< typeof flightsLoader>()
     const [searchParams, setSearchParams] = useSearchParams();
-    const [basket, setBasket] = useLocalStorage<Record<number, boolean>>('skyline.basket',{});
-    
+
+
     // state derivado
-    const selectedCount = Object.values(basket).filter(Boolean).length;
+    const selectedCount = useBasket(selectSelectedCount);
 
     const logSearch = useEffectEvent( (searched: Filter)=> {
       console.info(`[Skyline] ${searched.from} -> ${searched.to} - ${selectedCount} no cesto.`);
@@ -25,10 +25,6 @@ export function FlightSearch() {
      if(filter) logSearch(filter)
     }, [filter])
 
- 
-    function updateBasket (flightId: number, selected: boolean): void {
-        setBasket( b => ({...b, [flightId]: selected}))
-    }
 
 
   return (
@@ -40,10 +36,16 @@ export function FlightSearch() {
           onSearch={ f => setSearchParams(f)} 
           onClear={()=> setSearchParams({})} />
        
-        <FlightList flights={flights} basket={basket} onToggle={updateBasket} />
+        <FlightList flights={flights} />
       </Panel>
       <hr />
-      <pre>{JSON.stringify(basket,null, 2)}</pre>
+      <BasketDebug />
     </>
   );
+}
+
+
+function BasketDebug (){
+  const selected = useBasket(state => state.selected);
+  return <pre>{JSON.stringify(selected,null, 2)}</pre>;
 }

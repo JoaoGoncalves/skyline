@@ -3,17 +3,18 @@ import { Badge } from "../../ui/Badge";
 import { Button } from "../../ui/Button";
 import type { Flight } from "./data/flight";
 import { Link } from "react-router";
+import { useBasket } from "../basket/basket-store";
 
 type FlightCardProps = {
   flight: Flight;
-  selected?: boolean;
-  onToggle: (flightId:number, selected: boolean) => void;
 };
 
 const dateFormat = new Intl.DateTimeFormat('pt-PT', { dateStyle: 'short', timeStyle: 'short' });
 
-function FlightCardBase({ flight, selected = false, onToggle }: FlightCardProps) {
+function FlightCardBase({ flight}: FlightCardProps) {
   
+  const selected = useBasket(state => state.selected[flight.id] ?? false);
+  const toggle = useBasket(state => state.toggle);
 
   const lowestPrice = Math.min(...flight.prices.map((p) => p.amount));
 
@@ -32,7 +33,7 @@ function FlightCardBase({ flight, selected = false, onToggle }: FlightCardProps)
       <p>Flight #{flight.id} . {flight.aircraft.type}</p>
       <p>{dateFormat.format(new Date(flight.date))}</p>
       <p className="price">from {lowestPrice} €</p>
-      <Button variant={selected ? 'ghost' : 'primary'} onClick={() => onToggle(flight.id,!selected)}>
+      <Button variant={selected ? 'ghost' : 'primary'} onClick={() => toggle(flight.id)}>
         {selected ? 'Remove' : 'Select'}
       </Button>
     </article>
