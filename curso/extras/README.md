@@ -6,3 +6,4 @@ Respostas a perguntas que surgiram nas sessões e pormenores que não couberam n
 |---|---|---|
 | React Compiler em React Native | 4 | [react-compiler-react-native.md](react-compiler-react-native.md) |
 | oxlint — o linter do Skyline (regras dos hooks e do Compiler) | 5 | [oxlint.md](oxlint.md) |
+| Zustand DevTools — ver a store no browser (middleware `devtools`) | 10 | [zustand-devtools.md](zustand-devtools.md) |
