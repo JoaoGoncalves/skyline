@@ -44,13 +44,14 @@ O ramo `main` tem sempre a versão mais recente.
 
 ## Demos — pasta `demos/`
 
-Três mini projetos independentes, usados nas aulas. Cada um tem o seu `README.md`, o seu `package.json` e corre à parte:
+Quatro mini projetos independentes, usados nas aulas. Cada um tem o seu `README.md`, o seu `package.json` e corre à parte:
 
 | Pasta | O que mostra |
 |---|---|
 | `demos/react18-vs-19/` | O que mudou do React 18 para o 19 (Sessão 1) e porque é que um componente renderiza (Sessão 2) |
 | `demos/compiler-demo/` | A mesma app com e sem React Compiler (Sessão 4) |
 | `demos/context-vs-zustand/` | Quem faz render: os mesmos dados num Context e numa store Zustand (Sessão 10) |
+| `demos/deferred-value/` | A mesma lista lenta sem e com `useDeferredValue`: o input responde logo, a lista vem a seguir (Sessão 11) |
 
 ```bash
 cd demos/compiler-demo
